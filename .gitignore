@@ -1,0 +1,34 @@
+# Large raw point clouds and intermediate downloads (rebuild with 04_Download_USGS_3DEP_Data.bat)
+data/*.bin
+data/*.laz
+data/*.las
+data/*.npy
+data/*.tmp
+
+# Saved label arrays (about 40-46 MB each for 10M+ points)
+results/**/labels_*.bin
+results/**/*.bin
+reproduced_results/
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# C# build intermediates
+src/**/obj/
+src/**/bin/Debug/
+src/**/bin/Release/*.pdb
+src/**/.vs/
+.vs/
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Runtime log written by MazCluster.exe next to the executable
+src/**/c_effect_log.txt

@@ -1,0 +1,75 @@
+{
+  "name": "USGS 3DEP IA_WesternIA_2020_D21 / IA_Western_1_2020, 5x2 block w7200-w7240 x n4781-n4782",
+  "source_ept": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/IA_Western_1_2020/ept.json",
+  "source_tiles": [
+    "USGS_LPC_IA_WesternIA_2020_D21_w7200n4781",
+    "USGS_LPC_IA_WesternIA_2020_D21_w7210n4781",
+    "USGS_LPC_IA_WesternIA_2020_D21_w7220n4781",
+    "USGS_LPC_IA_WesternIA_2020_D21_w7230n4781",
+    "USGS_LPC_IA_WesternIA_2020_D21_w7240n4781",
+    "USGS_LPC_IA_WesternIA_2020_D21_w7200n4782",
+    "USGS_LPC_IA_WesternIA_2020_D21_w7210n4782",
+    "USGS_LPC_IA_WesternIA_2020_D21_w7220n4782",
+    "USGS_LPC_IA_WesternIA_2020_D21_w7230n4782",
+    "USGS_LPC_IA_WesternIA_2020_D21_w7240n4782"
+  ],
+  "tile_bounds_native": {
+    "crs": "EPSG:6343",
+    "xmin": 720000.0,
+    "ymin": 4781000.0,
+    "xmax": 725000.0,
+    "ymax": 4783000.0
+  },
+  "ept_query_bbox_epsg3857": [
+    -10719460.889693977,
+    5334551.10624948,
+    -10712492.986246772,
+    5337560.700263931
+  ],
+  "downloaded_mb": 262.1,
+  "N": 51480356,
+  "output_crs": "EPSG:6343 (NAD83(2011) / UTM zone 14N), shifted to local origin",
+  "origin_min_xy_native": [
+    719999.9800135803,
+    4780999.9800485475
+  ],
+  "extent_m": [
+    5000.0399564241525,
+    2000.0399334747344
+  ],
+  "float32_max_rounding_error_m": 0.000244140625,
+  "file": "ia_western_50m.bin",
+  "density_10m": {
+    "cell_m": 10.0,
+    "cells": 100701,
+    "mean": 511.21990844182284,
+    "cv": 0.5312111489645085,
+    "min": 0,
+    "max": 3553,
+    "p05": 289.0,
+    "p95": 970.0,
+    "empty_cells": 244
+  },
+  "density_25m": {
+    "cell_m": 25.0,
+    "cells": 16281,
+    "mean": 3161.989804066089,
+    "cv": 0.4848807914795737,
+    "min": 0,
+    "max": 12968,
+    "p05": 1802.0,
+    "p95": 6234.0,
+    "empty_cells": 48
+  },
+  "density_50m": {
+    "cell_m": 50.0,
+    "cells": 4141,
+    "mean": 12431.865732914755,
+    "cv": 0.4483027190547584,
+    "min": 0,
+    "max": 42944,
+    "p05": 7168.0,
+    "p95": 22641.0,
+    "empty_cells": 13
+  }
+}

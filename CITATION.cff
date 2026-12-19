@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "HSM-Cluster: Capacity-Aware Spatial Partitioning of Massive Airborne LiDAR Point Clouds for Single-Workstation and GPU Terrain Analysis"
+type: software
+authors:
+  - family-names: Mazumdar
+    given-names: Himanshu S.
+    orcid: "https://orcid.org/0000-0001-7561-8348"
+    affiliation: "Dharmsinh Desai University, Nadiad, Gujarat, India"
+version: "1.0.0"
+date-released: "2026-12-19"
+license: MIT
+keywords:
+  - LiDAR
+  - USGS 3DEP
+  - spatial tiling
+  - balanced clustering
+  - halo overhead
+  - GPU batching

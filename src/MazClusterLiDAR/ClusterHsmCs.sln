@@ -1,0 +1,25 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MazCluster", "MazCluster\MazCluster.csproj", "{62CE422E-8472-421C-A776-70932A57DE7D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{62CE422E-8472-421C-A776-70932A57DE7D}.Debug|x64.ActiveCfg = Debug|x64
+		{62CE422E-8472-421C-A776-70932A57DE7D}.Debug|x64.Build.0 = Debug|x64
+		{62CE422E-8472-421C-A776-70932A57DE7D}.Release|x64.ActiveCfg = Release|x64
+		{62CE422E-8472-421C-A776-70932A57DE7D}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {ABDD7467-6274-4654-8043-C452B2A17774}
+	EndGlobalSection
+EndGlobal

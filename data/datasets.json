@@ -1,0 +1,135 @@
+[
+  {
+    "name": "USGS 3DEP IA_WesternIA_2020_D21 / IA_Western_1_2020, tiles w7210n4782 + w7220n4782",
+    "source_ept": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/IA_Western_1_2020/ept.json",
+    "source_tiles": [
+      "USGS_LPC_IA_WesternIA_2020_D21_w7210n4782",
+      "USGS_LPC_IA_WesternIA_2020_D21_w7220n4782"
+    ],
+    "tile_bounds_native": {
+      "crs": "EPSG:6343",
+      "xmin": 721000.0,
+      "ymin": 4782000.0,
+      "xmax": 723000.0,
+      "ymax": 4783000.0
+    },
+    "ept_query_bbox_epsg3857": [
+      -10718028.946887594,
+      5336033.915146254,
+      -10715248.724681009,
+      5337496.188089816
+    ],
+    "points_in_ept_query_bbox": 10858573,
+    "N": 10000110,
+    "output_crs": "EPSG:6343 (NAD83(2011) / UTM zone 14N), shifted to local origin",
+    "origin_min_xy_native": [
+      720999.9801436163,
+      4781999.9800798725
+    ],
+    "extent_m": [
+      2000.0395774284843,
+      1000.0399021496996
+    ],
+    "float32_max_rounding_error_m": 6.103515625e-05,
+    "file": "ia_western_10m.bin",
+    "density_10m": {
+      "cell_m": 10.0,
+      "cells": 20301,
+      "mean": 492.59199054233784,
+      "cv": 0.5565649265960918,
+      "min": 0,
+      "max": 2239,
+      "p05": 292.0,
+      "p95": 951.0,
+      "empty_cells": 125
+    },
+    "density_25m": {
+      "cell_m": 25.0,
+      "cells": 3321,
+      "mean": 3011.174345076784,
+      "cv": 0.5214807887023925,
+      "min": 0,
+      "max": 9545,
+      "p05": 1811.0,
+      "p95": 6187.0,
+      "empty_cells": 29
+    },
+    "density_50m": {
+      "cell_m": 50.0,
+      "cells": 861,
+      "mean": 11614.529616724738,
+      "cv": 0.5088796830172794,
+      "min": 0,
+      "max": 29057,
+      "p05": 13.0,
+      "p95": 22545.0,
+      "empty_cells": 7
+    }
+  },
+  {
+    "name": "USGS 3DEP CA_SanFrancisco_B23 / CA_SanFrancisco_1_B23, tile 05350285",
+    "source_ept": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SanFrancisco_1_B23/ept.json",
+    "source_tiles": [
+      "USGS_LPC_CA_SanFrancisco_B23_05350285"
+    ],
+    "tile_bounds_native": {
+      "crs": "EPSG:7131",
+      "xmin": 53500.0,
+      "ymin": 28500.0,
+      "xmax": 54000.0,
+      "ymax": 29000.0
+    },
+    "ept_query_bbox_epsg3857": [
+      -13624120.682551133,
+      4549875.917979799,
+      -13623488.31661987,
+      4550510.945280833
+    ],
+    "points_in_ept_query_bbox": 11612083,
+    "N": 11601627,
+    "output_crs": "EPSG:7131 (NAD83(2011) / San Francisco CS13), shifted to local origin",
+    "origin_min_xy_native": [
+      53499.980026953766,
+      28499.980015806756
+    ],
+    "extent_m": [
+      500.03994444629643,
+      500.0399218691273
+    ],
+    "float32_max_rounding_error_m": 1.5258774510584772e-05,
+    "file": "sf_waterfront_11m.bin",
+    "density_10m": {
+      "cell_m": 10.0,
+      "cells": 2601,
+      "mean": 4460.448673587082,
+      "cv": 0.8887474100678522,
+      "min": 0,
+      "max": 42509,
+      "p05": 0.0,
+      "p95": 10832.0,
+      "empty_cells": 515
+    },
+    "density_25m": {
+      "cell_m": 25.0,
+      "cells": 441,
+      "mean": 26307.544217687075,
+      "cv": 0.8953957347499072,
+      "min": 0,
+      "max": 139319,
+      "p05": 0.0,
+      "p95": 62586.0,
+      "empty_cells": 83
+    },
+    "density_50m": {
+      "cell_m": 50.0,
+      "cells": 121,
+      "mean": 95881.21487603306,
+      "cv": 0.9367140673402118,
+      "min": 0,
+      "max": 372978,
+      "p05": 0.0,
+      "p95": 231315.0,
+      "empty_cells": 21
+    }
+  }
+]
