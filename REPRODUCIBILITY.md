@@ -61,7 +61,10 @@ python baselines\run_benchmark.py --dataset ia --clusters 500 --seed 1 --methods
 python baselines\run_benchmark.py --dataset sf --clusters 500 --seed 1 --methods all --hsm-iters 0,1,3,10 --halo-radii 2,5 --out-dir results\sf_11m_C500
 python baselines\run_benchmark.py --dataset data\ia_western_50m.bin --clusters 100 --seed 1 --methods all --hsm-iters 0,10 --halo-radii 2,5 --out-dir results\ia_50m_C100
 python baselines\aggregate_seeds.py
-python baselines\downstream_gpu_normals.py
+python data\extract_sf_z.py
+python baselines\run_regular_grid_all.py
+python baselines\downstream_gpu_normals.py --repeats 10
+python baselines\verify_seam_float64.py
 ```
 
 HSM-Cluster is invoked by the driver as:
@@ -78,8 +81,12 @@ Mini-Batch K-Means depends on the seed.
 
 ## Units in the GPU benchmark
 
-GPU memory and host-to-device transfer volumes are in MiB (2^20 bytes), matching Table 5 of the revised
-manuscript, although the column headers written by `baselines/downstream_gpu_normals.py` and stored in
-`results/downstream_gpu_sf_11m/gpu_benchmark.md` say MB. GPU timings are single runs after three CUDA
-warm-up kernel runs, with each tile bracketed by `torch.cuda.synchronize()`; peak VRAM comes from
-`torch.cuda.max_memory_allocated()`.
+GPU memory and host-to-device transfer volumes are in MiB (2^20 bytes), matching Table 5 of the manuscript.
+From v1.1.0 the GPU benchmark computes true 3D surface normals and plane-fit roughness on a global fixed
+grid (cell size r/3 = 1.6667 m). Each partition and the untiled whole-cloud reference are timed for 10
+synchronized runs after warm-up, and the median, IQR, minimum, maximum and standard deviation are saved in
+`results/downstream_gpu_sf_11m/gpu_benchmark.csv` and .json. Each tile is bracketed by
+`torch.cuda.synchronize()`; peak VRAM comes from `torch.cuda.max_memory_allocated()`.
+The float64 seam check against the untiled reference is `baselines/verify_seam_float64.py`, which writes
+`results/downstream_gpu_sf_11m/seam_verification_float64.json`. The regular-grid buffered tiling baseline
+is produced by `baselines/run_regular_grid_all.py` (`results/regular_grid_summary.csv`).

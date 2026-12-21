@@ -152,34 +152,31 @@ At 51.5M points (C = 100) `hsm_t10` is better than `minibatch_kmeans` on balance
 (124.51 m vs 126.01 m) and 5 m Euclidean halo (0.0501 vs 0.0508) at similar wall time (598 s vs 588 s), and
 its 5 m halo is 18% lower than Chipper / k-d tree (0.0613) and 43% lower than Hilbert slicing (0.0877).
 
-### Downstream GPU-batched pass (San Francisco 11.6M, C = 100, 5 m halo, NVIDIA RTX 5060 Ti)
+### Downstream GPU 3D surface-normal and roughness pass (San Francisco 11.6M, C = 100, 5 m halo, NVIDIA RTX 5060 Ti, v1.1.0)
 
-Source: [`results/downstream_gpu_sf_11m/gpu_benchmark.md`](results/downstream_gpu_sf_11m/gpu_benchmark.md)
+Source: [`results/downstream_gpu_sf_11m/gpu_benchmark.md`](results/downstream_gpu_sf_11m/gpu_benchmark.md), [gpu_benchmark.csv](results/downstream_gpu_sf_11m/gpu_benchmark.csv), and the float64 seam check [seam_verification_float64.json](results/downstream_gpu_sf_11m/seam_verification_float64.json).
 
-| Method | Tiles | Halo overhead (%) | Max tile+halo pts | Peak VRAM (MiB) | H2D total (MiB) | Worst tile (ms) | Total GPU (s) |
+The v1.1.0 kernel uses the true 3D (X, Y, Z) coordinates. Neighborhoods are taken from one global fixed 2D grid with cell size h = r/3 = 1.6667 m, so the 3x3 stencil reaches at most 4.714 m, inside the exact 5 m Euclidean halo. Each partition and the untiled whole-cloud reference were timed for 10 synchronized runs after warm-up; the table gives medians (IQR).
+
+| Method | Tiles | Halo (%) | Max tile+halo pts | Peak VRAM (MiB) | H2D total (MiB) | Worst tile (ms), median (IQR) | Total GPU (s), median (IQR) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `hsm_t0` | 100 | 53.58 | 241,315 | 35.56 | 135.94 | 10.19 | 0.230 |
-| `hsm_t1` | 100 | 47.81 | 246,976 | 39.12 | 130.84 | 21.02 | 0.258 |
-| `hsm_t3` | 100 | 46.12 | 259,257 | 41.78 | 129.34 | 18.31 | 0.274 |
-| `hsm_t10` | 100 | 44.34 | 275,361 | 46.08 | 127.76 | 21.18 | 0.333 |
-| `minibatch_kmeans` | 100 | 41.86 | 420,876 | 77.57 | 125.56 | 56.00 | 0.268 |
-| `chipper_alt_axis` | 100 | 52.69 | 224,550 | 34.11 | 135.15 | 9.54 | 0.235 |
-| `hilbert_sfc` | 100 | 64.54 | 299,159 | 42.07 | 145.64 | 26.95 | 0.339 |
-| `morton_sfc` | 100 | 69.29 | 284,388 | 40.30 | 149.85 | 17.05 | 0.329 |
-| `quadtree` | 209 | 75.48 | 208,384 | 31.63 | 155.32 | 13.54 | 0.598 |
+| `hsm_t0` | 100 | 53.58 | 241,315 | 1,004.98 | 203.91 | 42.81 (0.660) | 2.797 (0.015) |
+| `hsm_t1` | 100 | 47.81 | 246,976 | 1,263.34 | 196.25 | 54.66 (1.066) | 2.928 (0.038) |
+| `hsm_t3` | 100 | 46.12 | 259,257 | 1,358.36 | 194.00 | 57.29 (1.269) | 2.820 (0.087) |
+| `hsm_t10` | 100 | 44.34 | 275,361 | 1,566.99 | 191.64 | 65.21 (0.671) | 2.761 (0.003) |
+| `minibatch_kmeans` | 100 | 41.86 | 420,876 | 2,927.98 | 188.35 | 125.99 (3.749) | 2.919 (0.053) |
+| `regular_grid` | 90 | 39.37 | 488,107 | 3,175.09 | 185.04 | 136.19 (1.242) | 2.978 (0.027) |
+| `chipper_alt_axis` | 100 | 52.69 | 224,550 | 1,001.68 | 202.72 | 44.05 (0.313) | 2.802 (0.012) |
+| `hilbert_sfc` | 100 | 64.54 | 299,159 | 1,016.26 | 218.47 | 42.79 (0.328) | 2.780 (0.009) |
+| `morton_sfc` | 100 | 69.29 | 284,388 | 1,012.91 | 224.77 | 44.24 (0.742) | 2.818 (0.064) |
+| `quadtree` | 209 | 75.48 | 208,384 | 961.69 | 232.99 | 40.68 (1.418) | 3.048 (0.069) |
+| `untiled_ref` | 1 | 0.00 | 11,601,627 | 16,282.23 | 132.77 | 2928.04 (24.613) | 2.928 (0.025) |
 
-Memory and transfer are in MiB (2^20 bytes); the generated `gpu_benchmark.md`/`.csv` headers still say MB.
-The workload is a lightweight 2D covariance kernel on a per-tile 3x3 grid-cell stencil, and timings are
-single runs after CUDA warm-up. The randomized methods use seed 2, which is why Mini-Batch K-Means shows
-41.86% halo here versus the three-seed mean 42.54% +/- 0.60% in the multi-seed table above.
+Memory and transfer are in MiB (2^20 bytes). The regular-grid row is the buffered regular-grid tiling baseline (90 non-empty tiles of a 10x10 grid). `untiled_ref` is the whole cloud processed as one batch.
 
-On the non-uniform urban scene, `hsm_t0` avoids the 2.18x peak-VRAM spike (77.57 vs 35.56 MiB) and the
-5.50x worst-tile latency straggler (56.00 vs 10.19 ms) of Mini-Batch K-Means. Chipper-inspired bisection,
-however, matches or improves on HSM-Cluster for this lightweight kernel: its total GPU time (0.235 s) and
-peak VRAM (34.11 MiB) are close to or better than `hsm_t0` (0.230 s, 35.56 MiB) and better than `hsm_t10`
-(0.333 s, 46.08 MiB). The GPU advantage shown here is therefore specific to the comparison with Mini-Batch
-K-Means. The HSM refinement budget traces an empirical balance–halo trade-off without the Mini-Batch
-K-Means stragglers.
+On this 3D kernel, `hsm_t0` avoids the 2.91x peak VRAM (2927.98 vs 1004.98 MiB) and the 2.94x worst-tile latency (125.99 vs 42.81 ms) of Mini-Batch K-Means. Regular-grid buffered tiling has the lowest 5 m halo (39.37%) but the most imbalanced tiles on this waterfront, so it has the highest peak VRAM (3175.09 MiB, 3.16x `hsm_t0`) and worst-tile latency (136.19 ms, 3.18x `hsm_t0`). `hsm_t10` has the lowest median total GPU time (2.761 s), 1.5% below Chipper-inspired bisection (2.802 s); `hsm_t0` (2.797 s) is within 0.2% of bisection. The untiled reference needs 16,282.23 MiB.
+
+All ten tiled partitions reproduce the untiled whole-cloud normals and roughness at all 11,601,627 points: 0 neighborhood-count mismatches, maximum normal difference 2.6e-6 degrees, and maximum roughness difference 4.1e-10 m (float64). The seam columns of gpu_benchmark.md show about 0.023 degrees because those outputs were stored as float32; the float64 file is the authoritative seam result.
 
 **Timing note.** Chipper / k-d tree tiling takes seconds, while HSM-Cluster takes minutes
 (e.g. about 100 s vs 1 s on 10M points). HSM-Cluster is therefore positioned as a

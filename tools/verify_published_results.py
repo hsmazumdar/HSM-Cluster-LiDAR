@@ -22,6 +22,7 @@ REQUIRED = [
     "ia_10m_C500/benchmark_results.csv", "sf_11m_C500/benchmark_results.csv",
     "ia_50m_C100/benchmark_results.csv",
     "downstream_gpu_sf_11m/gpu_benchmark.csv", "downstream_gpu_sf_11m/gpu_benchmark.md",
+    "downstream_gpu_sf_11m/seam_verification_float64.json", "regular_grid_summary.csv",
 ]
 
 # (file, method, column, expected value, decimals used in the paper tables)
@@ -50,13 +51,18 @@ EXPECTED = [
     ("ia_50m_C100/benchmark_results.csv", "hilbert_sfc", "euc_halo_r5m", 0.0877, 4),
     ("ia_50m_C100/benchmark_results.csv", "hsm_t10", "time_s", 598.1, 1),
     # downstream GPU pass, SF 11.6M, C = 100, 5 m halo
-    ("downstream_gpu_sf_11m/gpu_benchmark.csv", "hsm_t0", "peak_vram_mb", 35.56, 2),
-    ("downstream_gpu_sf_11m/gpu_benchmark.csv", "hsm_t0", "worst_tile_gpu_ms", 10.19, 2),
-    ("downstream_gpu_sf_11m/gpu_benchmark.csv", "hsm_t10", "peak_vram_mb", 46.08, 2),
-    ("downstream_gpu_sf_11m/gpu_benchmark.csv", "minibatch_kmeans", "peak_vram_mb", 77.57, 2),
-    ("downstream_gpu_sf_11m/gpu_benchmark.csv", "minibatch_kmeans", "worst_tile_gpu_ms", 56.00, 2),
+    ("downstream_gpu_sf_11m/gpu_benchmark.csv", "hsm_t0", "peak_vram_mb", 1004.98, 2),
+    ("downstream_gpu_sf_11m/gpu_benchmark.csv", "hsm_t0", "worst_tile_ms_median", 42.81, 2),
+    ("downstream_gpu_sf_11m/gpu_benchmark.csv", "hsm_t10", "peak_vram_mb", 1566.99, 2),
+    ("downstream_gpu_sf_11m/gpu_benchmark.csv", "hsm_t10", "total_gpu_s_median", 2.761, 3),
+    ("downstream_gpu_sf_11m/gpu_benchmark.csv", "minibatch_kmeans", "peak_vram_mb", 2927.98, 2),
+    ("downstream_gpu_sf_11m/gpu_benchmark.csv", "minibatch_kmeans", "worst_tile_ms_median", 125.99, 2),
     ("downstream_gpu_sf_11m/gpu_benchmark.csv", "minibatch_kmeans", "max_tile_total_pts", 420876, 0),
+    ("downstream_gpu_sf_11m/gpu_benchmark.csv", "regular_grid", "peak_vram_mb", 3175.09, 2),
+    ("downstream_gpu_sf_11m/gpu_benchmark.csv", "regular_grid", "worst_tile_ms_median", 136.19, 2),
+    ("downstream_gpu_sf_11m/gpu_benchmark.csv", "untiled_ref", "peak_vram_mb", 16282.23, 2),
     ("downstream_gpu_sf_11m/gpu_benchmark.csv", "quadtree", "halo_overhead_pct", 75.48, 2),
+    ("regular_grid_summary.csv", "sf_11m_C100", "euc_halo_5m", 0.3937, 4),
 ]
 
 
@@ -70,7 +76,7 @@ def find_row(rows, key):
         if isinstance(key, tuple):
             if r.get("dataset") == key[0] and r.get("method") == key[1]:
                 return r
-        elif r.get("method") == key:
+        elif r.get("method") == key or r.get("dataset_tag") == key:
             return r
     return None
 

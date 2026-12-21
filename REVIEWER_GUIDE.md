@@ -70,9 +70,12 @@ times and peak RAM depend on hardware and system load.
   tilers, across five dataset–granularity configurations.
 * At *t* = 0 it gives exact tile capacity (CV = 0.000, max/mean = 1.000). Pass 3 refinement has no hard
   capacity cap; balance after refinement is empirical (max/mean <= 1.58 at C = 100, <= 1.72 at C = 500).
-* GPU pass (RTX 5060 Ti; memory in MiB): `hsm_t0` avoids the 2.18x peak-VRAM spike (77.57 vs 35.56 MiB) and
-  the 5.50x worst-tile latency (56.00 vs 10.19 ms) of Mini-Batch K-Means, while matching Chipper-inspired
-  bisection in total GPU time at *t* = 0 (0.230 s vs 0.235 s).
+* GPU pass (RTX 5060 Ti, v1.1.0 true 3D surface normals and roughness, medians of 10 runs; memory in MiB):
+  `hsm_t0` avoids the 2.91x peak VRAM (2927.98 vs 1004.98 MiB) and the 2.94x worst-tile latency
+  (125.99 vs 42.81 ms) of Mini-Batch K-Means, and the 3.16x peak VRAM and 3.18x worst-tile latency of
+  regular-grid buffered tiling (3175.09 MiB, 136.19 ms). `hsm_t10` has the lowest median total GPU time
+  (2.761 s), and `hsm_t0` matches Chipper-inspired bisection (2.797 s vs 2.802 s). All tiled partitions
+  match the untiled whole-cloud reference (float64 seam check).
 
 `tools/verify_published_results.py` (run by `01_Check_Environment.bat`) checks the published tables
 against these numbers.
@@ -87,7 +90,8 @@ against these numbers.
 | SF 11.6M, C = 100, deterministic baselines with saved labels (GPU inputs) | `results/sf_11m_C100_det_labels/` |
 | Iowa 10M and SF 11.6M, C = 500 | `results/ia_10m_C500/`, `results/sf_11m_C500/` |
 | Western Iowa 51.5M scaling, C = 100 | `results/ia_50m_C100/` |
-| Downstream GPU pass, SF 11.6M, C = 100, 5 m halo | `results/downstream_gpu_sf_11m/gpu_benchmark.csv`, `.md` |
+| Downstream GPU 3D pass, SF 11.6M, C = 100, 5 m halo | `results/downstream_gpu_sf_11m/gpu_benchmark.csv`, `.md`, `.json`; float64 seam check `seam_verification_float64.json` |
+| Regular-grid buffered tiling baseline | `results/regular_grid_summary.csv`, `results/regular_grid_<dataset>/` |
 
 Each benchmark folder contains `benchmark_results.csv` (one row per method), `benchmark_results.json`
 (same data plus run metadata), `benchmark_summary.md` (formatted table), `tradeoff_plot.png`, and

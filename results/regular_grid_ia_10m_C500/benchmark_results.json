@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "dataset_file": "I:\\PaperSubmissions2026\\Cluster\\data\\ia_western_10m.bin",
+  "points_file_used": "I:\\PaperSubmissions2026\\Cluster\\data\\ia_western_10m.bin",
+  "N_file": 10000110,
+  "N_used": 10000110,
+  "subsample": false,
+  "subsample_requested": 0,
+  "seed": 1,
+  "clusters": 500,
+  "halo_radii_m": [
+   2.0,
+   5.0
+  ],
+  "methods": [
+   "regular_grid"
+  ],
+  "hsm_exe": "I:\\PaperSubmissions2026\\Cluster\\src\\MazClusterLiDAR\\MazCluster\\bin\\Release\\MazCluster.exe",
+  "timestamp": "2026-12-21T09:01:12",
+  "host": "DESKTOP-2HSKBJF",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10"
+ },
+ "results": [
+  {
+   "method": "regular_grid",
+   "status": "ok",
+   "time_s": 0.7341877000000068,
+   "peak_ram_mb": 724.94921875,
+   "worker_peak_ram_mb": 724.94921875,
+   "metrics_s": 27.770478499999967,
+   "N": 10000110,
+   "requested_clusters": 500,
+   "tiles_non_empty": 512,
+   "negative_label_points": 0,
+   "size_min": 11232,
+   "size_max": 41226,
+   "size_mean": 19531.46484375,
+   "size_cv": 0.40245471625174395,
+   "min_over_mean": 0.5750720742071838,
+   "max_over_mean": 2.1107479817722004,
+   "sse": 6306938827.37755,
+   "rms_radius_m": 25.11348134332152,
+   "mean_dist_m": 23.436447522715277,
+   "mean_bbox_perimeter_m": 249.9690691495548,
+   "mean_bbox_area_m2": 3905.28347273446,
+   "mean_aspect_ratio": 1.0001363188513515,
+   "median_aspect_ratio": 1.0001015761097272,
+   "degenerate_bbox_tiles": 0,
+   "halo_points_r2m": 1214901,
+   "halo_ratio_r2m": 0.12148876362360014,
+   "halo_max_tile_r2m": 6782,
+   "halo_points_r5m": 3174653,
+   "halo_ratio_r5m": 0.31746180792011286,
+   "halo_max_tile_r5m": 16837,
+   "euc_halo_r2m": 0.10894650158848253,
+   "euc_halo_points_r2m": 1089477,
+   "euc_halo_max_tile_r2m": 6280,
+   "euc_halo_r5m": 0.30180448015071837,
+   "euc_halo_points_r5m": 3018078,
+   "euc_halo_max_tile_r5m": 16074,
+   "euc_halo_s": 24.67342270000006,
+   "grid_nx": 32,
+   "grid_ny": 16,
+   "grid_cell_w_m": 62.50123596191406,
+   "grid_cell_h_m": 62.50249481201172,
+   "grid_total_cells": 512,
+   "grid_empty_cells": 0
+  }
+ ]
+}

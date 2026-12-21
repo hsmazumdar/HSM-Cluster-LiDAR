@@ -316,6 +316,47 @@ def minibatch_kmeans(x, y, C, seed=1):
     return labels, {"kmeans_inertia": float(km.inertia_), "kmeans_n_iter": int(km.n_iter_)}
 
 
+
+
+# ---------------------------------------------------------------------- regular grid
+def regular_grid(x, y, C, seed=1):
+    """Uniform regular XY square/near-square grid tiling (standard PDAL/lidR practice).
+
+    Divides the XY bounding box into nx x ny equal cells with aspect ratio ~1 and
+    nx * ny ~= C, drops empty cells, and remaps non-empty cells to contiguous IDs.
+    """
+    n = int(x.size)
+    C = int(C)
+    if n == 0:
+        return np.empty(0, dtype=np.int32), {"grid_nx": 0, "grid_ny": 0}
+    xmin = float(x.min()); xmax = float(x.max())
+    ymin = float(y.min()); ymax = float(y.max())
+    dx = max(xmax - xmin, 1e-6)
+    dy = max(ymax - ymin, 1e-6)
+    s = math.sqrt((dx * dy) / max(C, 1))
+    nx = max(1, int(round(dx / s)))
+    ny = max(1, int(round(dy / s)))
+    cw = dx / nx
+    ch = dy / ny
+    ix = np.floor((x.astype(np.float64) - xmin) / cw).astype(np.int64)
+    iy = np.floor((y.astype(np.float64) - ymin) / ch).astype(np.int64)
+    np.clip(ix, 0, nx - 1, out=ix)
+    np.clip(iy, 0, ny - 1, out=iy)
+    raw = iy * nx + ix
+    uniq, inv = np.unique(raw, return_inverse=True)
+    labels = inv.astype(np.int32)
+    total_cells = nx * ny
+    non_empty = int(uniq.size)
+    return labels, {
+        "grid_nx": nx,
+        "grid_ny": ny,
+        "grid_cell_w_m": cw,
+        "grid_cell_h_m": ch,
+        "grid_total_cells": total_cells,
+        "grid_empty_cells": total_cells - non_empty,
+    }
+
+
 BASELINE_METHODS = ["chipper_alt_axis", "kdtree_median", "hilbert_sfc", "morton_sfc",
                     "quadtree", "minibatch_kmeans"]
 
@@ -326,4 +367,5 @@ PY_METHODS = {
     "morton_sfc": morton_sfc,
     "quadtree": quadtree,
     "minibatch_kmeans": minibatch_kmeans,
+    "regular_grid": regular_grid,
 }
